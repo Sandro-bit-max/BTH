@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panchita: Juego de Sinónimos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/sinonimos.css">
+</head>
+<body>
+
+    <div class="nube" style="top:10%; animation-duration: 25s;"></div>
+    <div class="nube" style="top:25%; animation-duration: 18s;"></div>
+
+    <main class="card">
+        <div class="panda-wrapper" id="panda">🐼</div>
+        
+        <section id="escena-inicio">
+            <h1 id="titulo-instruccion">¡Gira la ruleta y busca el sinónimo!</h1>
+            
+            <div class="ruleta-box">
+                <div class="marcador-flecha"></div>
+                <div class="ruleta" id="ruleta-visual"></div>
+            </div>
+
+            <button class="boton-accion" id="btn-girar">🎰 ¡GIRAR!</button>
+        </section>
+
+        <section id="escena-pregunta" class="hidden">
+            <h2 id="pregunta-texto">¿Cuál es el sinónimo?</h2>
+            <div id="contenedor-opciones" class="grid-opciones"></div>
+        </section>
+    </main>
+
+    <script src="../js/sinonimos.js"></script>
+</body>
+</html>

@@ -1,167 +1,28 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Aprendiendo con Panchita</title>
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700&display=swap');
-
-        body {
-            margin: 0;
-            height: 100vh;
-            background: linear-gradient(to bottom, #c8f7dc, #eafff3);
-            font-family: 'Nunito', sans-serif;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* Contenedor panda + caja */
-        .container {
-            position: relative;
-            width: 380px;
-            background: #f8f8f8;
-            border-radius: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-            padding: 40px 40px 60px 40px;
-            text-align: center;
-            overflow: visible;
-            z-index: 1;
-            /* ahora detrás de las hojas */
-        }
-
-        /* Panda sujetando */
-        .panda {
-            position: absolute;
-            top: -90px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 120px;
-            user-select: none;
-            pointer-events: none;
-            filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.1));
-            z-index: 1;
-        }
-
-        /* Título grande */
-        h1 {
-            margin-top: 20px;
-            margin-bottom: 30px;
-            font-size: 28px;
-            color: #1b4332;
-            font-weight: 700;
-            line-height: 1.2;
-        }
-
-        /* Botones curvados */
-        .boton {
-            display: block;
-            background: #a9d6a9;
-            border: none;
-            border-radius: 40px 40px 40px 10px;
-            padding: 20px 0;
-            margin: 14px auto;
-            color: #145214;
-            font-size: 22px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 6px 0 #6f9a6f;
-
-            text-align: center;
-            line-height: 1.2;
-            width: 300px;
-            max-width: 100%;
-            position: relative;
-            /* asegurar que z-index funciona correctamente */
-            z-index: 1;
-        }
-
-        .boton:hover {
-            background-color: #8bc78b;
-        }
-
-        .boton:active {
-            transform: translateY(4px);
-            box-shadow: none;
-        }
-
-        /* Contenedor para hojas */
-        .leaf-container {
-            position: fixed;
-            pointer-events: none;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            z-index: 5;
-            /* arriba de todo */
-        }
-
-        /* Hoja estilo */
-        .leaf {
-            position: absolute;
-            background: url('data:image/svg+xml;utf8,<svg fill="%231b4332" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 2C22 10 6 32 32 62c26-30 10-52 0-60z"/></svg>') no-repeat center;
-            background-size: contain;
-            opacity: 0.7;
-            filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.15));
-        }
-    </style>
+    <title>El Mundo de Panchita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/index.css">
 </head>
-
 <body>
 
-    <div class="container">
-        <div class="panda" aria-hidden="true">🐼</div>
+    <div class="nube" style="top:10%; animation-duration: 25s;"></div>
+    <div class="nube" style="top:25%; animation-duration: 18s; transform: scale(0.8);"></div>
+    <div class="nube" style="top:15%; animation-duration: 35s; left: 50%;"></div>
+
+    <main class="card">
+        <div class="panda-wrapper" id="panda" role="img" aria-label="Panda">🐼</div>
         <h1>APRENDIENDO<br>CON PANCHITA</h1>
 
-        <button class="boton" onclick="location.href='#juego1'">Juego 1</button>
-        <button class="boton" onclick="location.href='#juego2'">Juego 2</button>
-        <button class="boton" onclick="location.href='#juego3'">Juego 3</button>
-        <button class="boton" onclick="location.href='#juego4'">Juego 4</button>
-    </div>
+        <a href="scripts/sinonimos.html"><button class="boton-infantil btn-juego1">🎮 Juego 1</button></a>
+        <button class="boton-infantil btn-juego2"> 🎨 Juego 2</button>
+        <button class="boton-infantil btn-juego3"> 🧩 Juego 3</button>
+        <button class="boton-infantil btn-juego4"> 🌟 Juego 4</button>
+    </main>
 
-    <div class="leaf-container" aria-hidden="true"></div>
-
-    <script>
-        const leafContainer = document.querySelector('.leaf-container');
-
-        function createLeaf() {
-            const leaf = document.createElement('div');
-            leaf.classList.add('leaf');
-
-            const size = 30 + Math.random() * 20;
-            leaf.style.width = size + 'px';
-            leaf.style.height = size + 'px';
-
-            leaf.style.left = Math.random() * 100 + 'vw';
-            leaf.style.top = '-50px';
-            leaf.style.opacity = 0.5 + Math.random() * 0.5;
-            leaf.style.transform = `rotate(${Math.random() * 360}deg)`;
-
-            const fallDuration = 5000 + Math.random() * 5000;
-            leaf.style.transition = `top ${fallDuration}ms linear, transform ${fallDuration}ms linear, left ${fallDuration}ms linear`;
-
-            leafContainer.appendChild(leaf);
-
-            requestAnimationFrame(() => {
-                leaf.style.top = '110vh';
-                leaf.style.left = (parseFloat(leaf.style.left) + (Math.random() * 40 - 20)) + 'vw';
-                leaf.style.transform += ' rotate(360deg)';
-            });
-
-            setTimeout(() => {
-                leaf.remove();
-            }, fallDuration);
-        }
-
-        setInterval(createLeaf, 300);
-    </script>
-
+    <script src="js/index.js"></script>
 </body>
-
 </html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>El Mundo de Panchita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --verde-suave: #e8f5e9;
+            --verde-primario: #4caf50;
+            --verde-oscuro: #2e7d32;
+            --naranja-vivido: #ff9800;
+            --blanco-puro: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(180deg, #81d4fa 0%, #e1f5fe 100%); /* Cielo */
+            font-family: 'Fredoka', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- ESCENARIO --- */
+        .nube {
+            position: absolute;
+            background: white;
+            width: 120px;
+            height: 40px;
+            border-radius: 50px;
+            opacity: 0.8;
+            animation: float-clouds 20s linear infinite;
+        }
+
+        @keyframes float-clouds {
+            from { left: -150px; }
+            to { left: 100vw; }
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .card {
+            position: relative;
+            width: 350px;
+            background: var(--blanco-puro);
+            border-radius: 50px;
+            border: 8px solid var(--verde-primario);
+            box-shadow: 0 20px 0 rgba(0,0,0,0.1);
+            padding: 60px 30px 40px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* --- PERSONAJE ANIMADO --- */
+        .panda-wrapper {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 120px;
+            filter: drop-shadow(0 8px 0 rgba(0,0,0,0.1));
+            animation: breathe 3s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+            50% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+        }
+
+        h1 {
+            color: var(--verde-oscuro);
+            font-size: 32px;
+            margin: 10px 0 30px;
+            text-shadow: 2px 2px 0px #c8e6c9;
+            line-height: 1;
+        }
+
+        /* --- BOTONES VÍVIDOS --- */
+        .boton-infantil {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Colores de botones */
+        .btn-juego1 { background: #ff7043; box-shadow: 0 8px 0 #d84315; }
+        .btn-juego2 { background: #42a5f5; box-shadow: 0 8px 0 #1565c0; }
+        .btn-juego3 { background: #66bb6a; box-shadow: 0 8px 0 #2e7d32; }
+        .btn-juego4 { background: #ab47bc; box-shadow: 0 8px 0 #6a1b9a; }
+
+        .boton-infantil:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .boton-infantil:active {
+            transform: scale(0.95) translateY(4px);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+        }
+
+        /* --- ELEMENTOS DE FONDO (HOJAS) --- */
+        .leaf {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--verde-primario);
+            border-radius: 0 100% 0 100%;
+            opacity: 0.5;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nube" style="top:10%; animation-duration: 25s;"></div>
+    <div class="nube" style="top:25%; animation-duration: 18s; transform: scale(0.8);"></div>
+    <div class="nube" style="top:15%; animation-duration: 35s; left: 50%;"></div>
+
+    <main class="card">
+        <div class="panda-wrapper" id="panda" role="img" aria-label="Panda">🐼</div>
+        <h1>APRENDIENDO<br>CON PANCHITA</h1>
+
+        <button class="boton-infantil btn-juego1" href="sinonimos.html">🎮 Juego 1</button>
+        <button class="boton-infantil btn-juego2">🎨 Juego 2</button>
+        <button class="boton-infantil btn-juego3">🧩 Juego 3</button>
+        <button class="boton-infantil btn-juego4">🌟 Juego 4</button>
+    </main>
+
+    <script>
+        // Generar hojas de fondo
+        function createLeaf() {
+            const leaf = document.createElement('div');
+            leaf.className = 'leaf';
+            leaf.style.left = Math.random() * 100 + 'vw';
+            leaf.style.top = '-40px';
+            const duration = Math.random() * 5 + 5;
+            leaf.style.animationDuration = duration + 's';
+            
+            document.body.appendChild(leaf);
+            setTimeout(() => leaf.remove(), duration * 1000);
+        }
+
+        setInterval(createLeaf, 600);
+
+        // Interacción extra con el panda
+        const panda = document.getElementById('panda');
+        panda.addEventListener('click', () => {
+            panda.innerHTML = "🤩";
+            setTimeout(() => panda.innerHTML = "🐼", 1000);
+        });
+    </script>
+</body>
+</html>

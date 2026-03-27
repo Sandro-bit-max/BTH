@@ -1,0 +1,123 @@
+/* VARIABLES Y BASE */
+:root {
+    --color-principal: #4caf50;
+    --color-secundario: #ff9800;
+    --fuente-infantil: 'Fredoka', sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #81d4fa 0%, #e1f5fe 100%);
+    font-family: var(--fuente-infantil);
+    overflow: hidden;
+}
+
+/* CONTENEDOR */
+.card {
+    position: relative;
+    width: 380px;
+    background: white;
+    padding: 50px 20px;
+    border-radius: 40px;
+    border: 6px solid var(--color-principal);
+    text-align: center;
+    box-shadow: 0 15px 0 rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.hidden { display: none; }
+
+/* PANDA */
+.panda-wrapper {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 100px;
+    animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.1); }
+}
+
+/* RULETA */
+.ruleta-box {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 20px auto;
+}
+
+.marcador-flecha {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 30px solid #ef5350;
+    z-index: 20;
+}
+
+.ruleta {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 5px solid #333;
+    background: conic-gradient(
+        #ff7043 0deg 60deg, #42a5f5 60deg 120deg, 
+        #66bb6a 120deg 180deg, #ffeb3b 180deg 240deg, 
+        #ab47bc 240deg 300deg, #26c6da 300deg 360deg
+    );
+    transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);
+}
+
+/* BOTONES */
+.boton-accion, .opcion-btn {
+    background: var(--color-secundario);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 20px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #e65100;
+    margin-top: 20px;
+    width: 80%;
+}
+
+.boton-accion:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #e65100;
+}
+
+.grid-opciones {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* NUBES */
+.nube {
+    position: absolute;
+    background: white;
+    width: 150px;
+    height: 50px;
+    border-radius: 50px;
+    opacity: 0.7;
+    animation: float 20s linear infinite;
+}
+
+@keyframes float {
+    from { left: -200px; }
+    to { left: 100vw; }
+}
